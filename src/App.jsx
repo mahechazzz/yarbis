@@ -6,7 +6,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('chat');
   const [messages, setMessages] = useState(() => {
     try { const s = localStorage.getItem('yarbis_chat_history'); if (s) return JSON.parse(s); } catch(e){}
-    return [{ role: 'assistant', content: '¡Hola! Soy **Yarbis**, tu asistente personal.', provider: 'Yarbis', model: 'core' }];
+    return [{ role: 'assistant', content: '¡Hola! Soy <strong>Yarbis</strong>, tu asistente personal.', provider: 'Yarbis', model: 'core' }];
   });
   const [inputMessage, setInputMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
