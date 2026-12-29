@@ -3,6 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "description": "Yarbis Personal Assistant",
+  "author": "Yarbis Team",
+  "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -20,6 +23,7 @@
     "@capacitor/cli": "^9.2.1",
     "@capacitor/core": "^9.2.1",
     "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^6.4.0",
     "autoprefixer": "^10.7.1",
     "electron": "^45.8.2",
@@ -36,10 +40,11 @@
     },
     "files": [
       "dist/**/*",
-      "electron.js"
+      "electron/**/*"
     ],
     "win": {
       "target": "portable"
     }
   }
 }
+
