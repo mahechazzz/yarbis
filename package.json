@@ -1,0 +1,45 @@
+{
+  "name": "yarbis",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron": "electron .",
+    "electron:build": "vite build && electron-builder --win --publish never"
+  },
+  "dependencies": {
+    "lucide-react": "^1.16.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/cli": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "autoprefixer": "^10.7.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.6"
+  },
+  "build": {
+    "productName": "Yarbis",
+    "appId": "com.yarbis.app",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron.js"
+    ],
+    "win": {
+      "target": "portable"
+    }
+  }
+}

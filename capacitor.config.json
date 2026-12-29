@@ -1,0 +1,6 @@
+{
+  "appId": "com.yarbis.app",
+  "appName": "Yarbis",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
