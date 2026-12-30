@@ -4,6 +4,47 @@ import { PROVIDERS_CONFIG, getStoredProviders, saveStoredProviders, getStoredUse
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('chat');
+  const [agentFiles, setAgentFiles] = useState(() => {
+    try { const f = localStorage.getItem('yarbis_agent_files'); if (f) return JSON.parse(f); } catch(e){}
+    return {
+      'src/components/NewComponent.jsx': 'export default function NewComponent() {\n  return <div className="p-4 bg-blue-600 text-white rounded-xl">Componente Creado por Yarbis</div>;\n}',
+      'README.md': '# Yarbis Agent Workspace\n\nCrea y edita páginas, apps y componentes aquí.'
+    };
+  });
+  const [selectedFile, setSelectedFile] = useState('src/components/NewComponent.jsx');
+  const [fileContent, setFileContent] = useState(agentFiles['src/components/NewComponent.jsx'] || '');
+  const [newFileName, setNewFileName] = useState('');
+  const [terminalLogs, setTerminalLogs] = useState(['Yarbis Terminal v1.0 - Lista para ejecutar comandos git y empaquetar apps.']);
+  const [terminalInput, setTerminalInput] = useState('');
+
+  useEffect(() => { try { localStorage.setItem('yarbis_agent_files', JSON.stringify(agentFiles)); } catch(e){} }, [agentFiles]);
+  useEffect(() => { if (agentFiles[selectedFile] !== undefined) setFileContent(agentFiles[selectedFile]); }, [selectedFile]);
+
+  const handleSaveFile = () => {
+    if (!selectedFile) return;
+    setAgentFiles(prev => ({ ...prev, [selectedFile]: fileContent }));
+    setTerminalLogs(prev => [...prev, `[Archivo Guardado] ${selectedFile}`]);
+  };
+
+  const handleCreateFile = (e) => {
+    e.preventDefault();
+    if (!newFileName.trim()) return;
+    const fname = newFileName.trim();
+    setAgentFiles(prev => ({ ...prev, [fname]: '// Nuevo archivo creado por Yarbis\n' }));
+    setSelectedFile(fname);
+    setFileContent('// Nuevo archivo creado por Yarbis\n');
+    setNewFileName('');
+    setTerminalLogs(prev => [...prev, `[Archivo Creado] ${fname}`]);
+  };
+
+  const handleRunCommand = (e) => {
+    e.preventDefault();
+    if (!terminalInput.trim()) return;
+    const cmd = terminalInput.trim();
+    setTerminalInput('');
+    setTerminalLogs(prev => [...prev, `$ ${cmd}`, `[Simulación de Agente] Comando ejecutado con éxito: ${cmd}`]);
+  };
+
   const [messages, setMessages] = useState(() => {
     try { const s = localStorage.getItem('yarbis_chat_history'); if (s) return JSON.parse(s); } catch(e){}
     return [{ role: 'assistant', content: '¡Hola! Soy <strong>Yarbis</strong>, tu asistente personal.', provider: 'Yarbis', model: 'core' }];
@@ -55,12 +96,13 @@ export default function App() {
             <p className="text-xs text-slate-400">Asistente personal</p>
           </div>
         </div>
-        <div className="flex items-center space-x-2">
-          <button onClick={() => setVoiceEnabled(!voiceEnabled)} className={`p-2 rounded-lg text-xs ${voiceEnabled ? 'bg-emerald-500/10 text-emerald-400' : 'bg-slate-800 text-slate-400'}`}>
+        <div className="flex items-center space-x-2 overflow-x-auto py-1">
+          <button onClick={() => setVoiceEnabled(!voiceEnabled)} className={`p-2 rounded-lg text-xs ${voiceEnabled ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-slate-800 text-slate-400'}`}>
             {voiceEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
           </button>
-          <button onClick={() => setActiveTab('chat')} className={`px-3 py-1.5 rounded-lg text-xs font-medium ${activeTab === 'chat' ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-400'}`}>Chat</button>
-          <button onClick={() => setActiveTab('settings')} className={`px-3 py-1.5 rounded-lg text-xs font-medium ${activeTab === 'settings' ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-400'}`}>Ajustes</button>
+          <button onClick={() => setActiveTab('chat')} className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${activeTab === 'chat' ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' : 'bg-slate-800 text-slate-400 hover:text-white'}`}>Chat</button>
+          <button onClick={() => setActiveTab('agent')} className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${activeTab === 'agent' ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' : 'bg-slate-800 text-slate-400 hover:text-white'}`}>Archivos & Git</button>
+          <button onClick={() => setActiveTab('settings')} className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${activeTab === 'settings' ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' : 'bg-slate-800 text-slate-400 hover:text-white'}`}>Ajustes</button>
         </div>
       </header>
 
