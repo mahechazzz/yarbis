@@ -1,0 +1,15 @@
+# Git LFS files (large binaries from Electron builds)
+release/
+*.exe
+*.zip
+
+# Node modules
+node_modules/
+
+# Build outputs
+dist/
+android/
+
+# IDE / OS
+.DS_Store
+Thumbs.db
