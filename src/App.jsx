@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Bot, Send, Mic, Volume2, VolumeX, Settings as SettingsIcon, Trash2, Cpu, CheckCircle2, User, Sparkles } from 'lucide-react';
+import { Bot, Send, Mic, Volume2, VolumeX, Settings as SettingsIcon, Trash2, Cpu, CheckCircle2, User, Sparkles, FolderGit2, Terminal, FilePlus, Edit3, Check } from 'lucide-react';
 import { PROVIDERS_CONFIG, getStoredProviders, saveStoredProviders, getStoredUserNotes, saveStoredUserNotes, callAIWithRouter } from './lib/aiRouter';
 
 export default function App() {
@@ -148,6 +148,45 @@ export default function App() {
                   <button type="submit" disabled={!inputMessage.trim() || isLoading} className="px-4 py-3 rounded-xl bg-blue-600 text-white hover:bg-blue-500 disabled:opacity-50">
                     <Send className="w-5 h-5" />
                   </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        ) : activeTab === 'agent' ? (
+          <div className="flex-1 flex flex-col md:flex-row h-full bg-slate-950 overflow-hidden">
+            <div className="w-full md:w-72 bg-slate-900 border-r border-slate-800 flex flex-col shrink-0">
+              <div className="p-4 border-b border-slate-800">
+                <h3 className="font-bold text-sm flex items-center gap-2 text-slate-200"><FolderGit2 className="w-4 h-4 text-blue-400" /> Workspace Files</h3>
+              </div>
+              <form onSubmit={handleCreateFile} className="p-3 border-b border-slate-800 flex gap-2">
+                <input type="text" value={newFileName} onChange={(e) => setNewFileName(e.target.value)} placeholder="ruta/archivo.jsx" className="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs font-mono text-slate-200" />
+                <button type="submit" className="p-1.5 bg-blue-600 text-white rounded-lg hover:bg-blue-500"><FilePlus className="w-4 h-4" /></button>
+              </form>
+              <div className="flex-1 overflow-y-auto p-2 space-y-1">
+                {Object.keys(agentFiles).map(filename => (
+                  <button key={filename} onClick={() => setSelectedFile(filename)} className={`w-full text-left px-3 py-2 rounded-lg text-xs font-mono truncate transition-colors ${selectedFile === filename ? 'bg-blue-600/20 text-blue-400 border border-blue-500/30 font-semibold' : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'}`}>{filename}</button>
+                ))}
+              </div>
+            </div>
+            <div className="flex-1 flex flex-col h-full overflow-hidden bg-slate-950">
+              <div className="flex-1 flex flex-col h-1/2 md:h-3/5 border-b border-slate-800">
+                <div className="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between shrink-0">
+                  <span className="text-xs font-mono text-blue-400 font-semibold flex items-center gap-1.5"><Edit3 className="w-3.5 h-3.5" /> {selectedFile}</span>
+                  <button onClick={handleSaveFile} className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-medium flex items-center gap-1.5"><Check className="w-3.5 h-3.5" /> Guardar</button>
+                </div>
+                <textarea value={fileContent} onChange={(e) => setFileContent(e.target.value)} className="flex-1 w-full bg-slate-950 p-4 text-xs font-mono text-slate-100 focus:outline-none resize-none leading-relaxed" />
+              </div>
+              <div className="flex-1 flex flex-col h-1/2 md:h-2/5 bg-slate-900/80 p-4">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5"><Terminal className="w-3.5 h-3.5 text-indigo-400" /> Terminal & Git</span>
+                  <span className="text-[10px] text-slate-400 font-mono">auto-commit ready</span>
+                </div>
+                <div className="flex-1 bg-slate-950 border border-slate-800 rounded-xl p-3 font-mono text-[11px] text-emerald-400 overflow-y-auto space-y-1 mb-2">
+                  {terminalLogs.map((log, idx) => (<div key={idx}>{log}</div>))}
+                </div>
+                <form onSubmit={handleRunCommand} className="flex gap-2">
+                  <input type="text" value={terminalInput} onChange={(e) => setTerminalInput(e.target.value)} placeholder="git add . && git commit -m 'feat: new file' && git push" className="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-slate-100" />
+                  <button type="submit" className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs rounded-xl font-medium shadow-md shadow-indigo-600/20">Ejecutar</button>
                 </form>
               </div>
             </div>
